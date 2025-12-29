@@ -1,0 +1,69 @@
+# โปรเจกต์ AFE Localtest (ระบบติดตามและดูแลผู้สูงอายุ)
+
+## คำอธิบาย
+ระบบเว็บแอปพลิเคชันสำหรับติดตามและเฝ้าระวังสุขภาพของผู้สูงอายุ โดยเน้นการแจ้งเตือนแบบ Real-time ผ่าน LINE เมื่อเกิดเหตุฉุกเฉิน เช่น การล้ม, ชีพจรผิดปกติ หรือการออกนอกพื้นที่ปลอดภัย (Safezone) เพื่อให้ผู้ดูแลสามารถเข้าช่วยเหลือได้ทันท่วงที
+
+## การติดตั้ง
+
+### ความต้องการของระบบ
+- **Node.js**: v16 หรือใหม่กว่า
+- **PostgreSQL**: v14 หรือใหม่กว่า
+- **Google Maps API Key**: สำหรับแสดงแผนที่
+- **LINE Messaging API Token**: สำหรับส่งการแจ้งเตือน
+
+### ขั้นตอนการติดตั้ง
+1. **Clone repository**
+   ```bash
+   git clone <repository-url>
+   cd afe-localtest
+   ```
+
+2. **ติดตั้ง dependencies**
+   ```bash
+   npm install
+   ```
+
+3. **ตั้งค่า Environment Variables**
+   สร้างไฟล์ `.env` โดยคัดลอกรูปแบบจาก `.env.example` (ถ้ามี) หรือกำหนดค่าดังนี้:
+   ```env
+   DATABASE_URL="postgresql://user:password@localhost:5432/sepawv2?schema=public"
+   GoogleMapsApiKey="YOUR_KEY"
+   LINE_CHANNEL_ACCESS_TOKEN="YOUR_TOKEN"
+   WEB_DOMAIN="http://localhost:3000"
+   ```
+
+4. **เตรียมฐานข้อมูล**
+   ```bash
+   npx prisma migrate dev
+   npx prisma generate
+   ```
+
+5. **เริ่มเซิร์ฟเวอร์**
+   ```bash
+   npm run dev
+   ```
+   เข้าใช้งานได้ที่ `http://localhost:3000`
+
+## การใช้งาน
+
+### ฟีเจอร์หลัก
+- **Real-time Location**: ติดตามตำแหน่งผู้สูงอายุบนแผนที่ Google Maps
+- **Safezone**: แจ้งเตือนเมื่อผู้สูงอายุออกนอกพื้นที่ที่กำหนด
+- **Health Monitoring**: แจ้งเตือนเมื่อชีพจร (BPM) หรืออุณหภูมิร่างกายสูงเกินเกณฑ์
+- **Fall Detection**: แจ้งเตือนทันทีเมื่อตรวจพบการล้ม
+
+### โครงสร้างโปรเจกต์
+```
+src/
+├── pages/
+│   ├── api/           # API Endpoints (Backend)
+│   ├── location.tsx   # หน้าแสดงแผนที่
+│   └── ...
+├── components/        # React Components
+├── lib/               # Utility functions (Prisma client etc.)
+└── styles/            # CSS/SCSS files
+```
+
+## การพัฒนา
+- **รันเทส**: `npm test` (ถ้ามี)
+- **ตรวจสอบ code style**: `npm run lint`
